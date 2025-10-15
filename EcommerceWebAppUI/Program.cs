@@ -1,5 +1,6 @@
 using EcommerceWebAppUI.Data;
 using EcommerceWebAppUI.Services;
+using EcommerceWebAppUI.Services.Implementions;
 
 namespace EcommerceWebAppUI
 {
@@ -11,7 +12,7 @@ namespace EcommerceWebAppUI
 
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddScoped<DapperContext>(provider => new DapperContext(connectionString));
-            builder.Services.AddScoped<IProductService, IProductService>();
+            builder.Services.AddScoped<IProductService, ProductService>();
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 

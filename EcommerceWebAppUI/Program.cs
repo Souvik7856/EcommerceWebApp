@@ -1,3 +1,6 @@
+using EcommerceWebAppUI.Data;
+using EcommerceWebAppUI.Services;
+
 namespace EcommerceWebAppUI
 {
     public class Program
@@ -6,6 +9,9 @@ namespace EcommerceWebAppUI
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+            builder.Services.AddScoped<DapperContext>(provider => new DapperContext(connectionString));
+            builder.Services.AddScoped<IProductService, IProductService>();
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 

@@ -1,5 +1,8 @@
-﻿using EcommerceWebAppUI.Data;
+﻿using Dapper;
+using EcommerceWebAppUI.Data;
 using EcommerceWebAppUI.Models;
+using System.Data;
+using System.Reflection.Metadata;
 
 namespace EcommerceWebAppUI.Services.Implementions
 {
@@ -12,24 +15,44 @@ namespace EcommerceWebAppUI.Services.Implementions
             _context = context;
         }
 
-        public Task AddCategoryAsync(Category category)
+        public async Task AddCategoryAsync(Category category)
         {
-            throw new NotImplementedException();
+            var Parameters = new
+            {
+
+                category.Name,
+                category.DisplayOrder,
+                category.CreatedDateTime
+            };
+            using (var connection = _context.CreateConnection())
+            {
+                await connection.ExecuteAsync("SpAddCategory", Parameters, commandType: CommandType.StoredProcedure);
+            }
         }
 
-        public Task DeleteCategoryAsync(int id)
+        public async Task DeleteCategoryAsync(int id)
         {
-            throw new NotImplementedException();
+            using (var connection = _context.CreateConnection())
+            {
+                await connection.ExecuteAsync("SpDeleteCategory", new { Id = id }, commandType: CommandType.StoredProcedure);
+
+            }
         }
 
-        public Task<IEnumerable<Category>> GetAllCategoriesAsync()
+        public async Task<IEnumerable<Category>> GetAllCategoriesAsync()
         {
-            throw new NotImplementedException();
+            using(var connection = _context.CreateConnection())
+            {
+                return await connection.QueryAsync<Category>("SpGetAllCategory", commandType: CommandType.StoredProcedure);
+            }
         }
 
-        public Task<Category> GetCategoryByIdAsync(int id)
+        public async Task<Category> GetCategoryByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            using (var connection = _context.CreateConnection())
+            {
+                return await connection.QuerySingleOrDefaultAsync<Category>("SpGetCategoryById", new { Id = id }, commandType: CommandType.StoredProcedure);
+            }
         }
 
         public Task UpdateCategoryAsync(Category category)

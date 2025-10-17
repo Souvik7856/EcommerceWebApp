@@ -13,6 +13,7 @@ namespace EcommerceWebAppUI
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddScoped<DapperContext>(provider => new DapperContext(connectionString));
             builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 

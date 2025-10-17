@@ -55,9 +55,19 @@ namespace EcommerceWebAppUI.Services.Implementions
             }
         }
 
-        public Task UpdateCategoryAsync(Category category)
+        public async Task UpdateCategoryAsync(Category category)
         {
-            throw new NotImplementedException();
+            var parameters = new
+            {
+                category.Id,
+                category.Name,
+                category.DisplayOrder,
+                category.CreatedDateTime
+            };
+            using (var connection = _context.CreateConnection())
+            {
+                await connection.ExecuteAsync("SpEditCategory",parameters, commandType: CommandType.StoredProcedure);
+            }
         }
     }
 }
